@@ -1,57 +1,75 @@
 # PDA-Postfix-Prefix
 Compilation Technique Project
 
+# Postfix and Prefix PDA
+
 ## 1. Project Description
 
-This project is developed as part of the Compilation Technique course. It focuses on designing and implementing Pushdown Automata (PDA) to recognize valid and invalid expressions in Postfix and Prefix notation.
-
-Both PDA programs are implemented using Python and executed through Google Colab.
+This project implements a Pushdown Automaton (PDA) to recognize valid Postfix and Prefix expressions. The implementation is based on the formal definition and transition functions of each PDA, using Python.
 
 ## 2. Project Objectives
 
-- Design a PDA for Postfix notation.
-- Design a PDA for Prefix notation.
+- Understand how a Pushdown Automaton works.
+- Design PDA transitions for Postfix and Prefix expressions.
 - Implement both PDA designs using Python.
-- Test valid and invalid expressions.
-- Display the transition process through step-by-step tables.
+- Test valid and invalid expressions to verify the implementation.
 
 ## 3. Formal Definition
 
-Both PDA designs use the following components:
+Each PDA is defined using the following components:
 
-- States (Q): {q0, q1, q2}
-- Input Alphabet (Σ): {a, +}
-- Stack Alphabet (Γ): {A, Z0}
-- Initial State: q0
-- Initial Stack Symbol: Z0
-- Final State (F): {q2}
+- Q: Set of states
+- Σ: Input alphabet
+- Γ: Stack alphabet
+- δ: Transition function
+- q0: Initial state
+- Z0: Initial stack symbol
+- F: Set of final states
 
-The transition functions are different for Postfix and Prefix notation.
+The detailed transition functions for Postfix and Prefix are explained in their respective program files.
 
 ## 4. Project Structure
 
-- postfix/: Contains the Postfix PDA implementation.
-- prefix/: Contains the Prefix PDA implementation.
-- testing/: Contains testing documentation and results.
-- README.md: Contains project documentation.
+text
+PDA-Postfix-Prefix/
+│
+├── postfix/
+│   └── postfix.ipynb
+│
+├── prefix/
+│   └── prefix.ipynb
+│
+├── testing/
+│   ├── postfix_testing/
+│   └── prefix_testing/
+│
+└── README.md
 
 ## 5. Postfix PDA
 
-The Postfix PDA processes operands before operators. The program uses a stack to keep track of the operands being processed. When it reads an operand, it updates the stack according to the defined transitions. When it reads an operator (+), it pops a symbol from the stack.
+The Postfix PDA processes operands before operators. It uses a stack to track the operands and checks whether the expression follows the correct Postfix structure.
 
-The expression is accepted when all input symbols have been processed and the automaton reaches the final state q2.
+The program uses states and transitions based on the Postfix PDA formal definition.
 
 ## 6. Prefix PDA
 
-The Prefix PDA processes operators before their operands. The program uses the stack to track the number of operands that are still required. When it reads an operator (+), it adds a requirement to the stack. When it reads an operand (a), it removes a requirement from the stack.
+The Prefix PDA processes operators before their operands. It uses a stack to track the number of operands still required.
 
-The expression is accepted when all input symbols have been processed and the stack returns to its initial symbol Z0 before reaching q2.
+When an operator is read, the PDA adds two operand requirements to the stack. When an operand is read, one requirement is removed.
 
-## 7. Testing
+## 7. Testing Results
 
-Both PDA programs are tested using valid and invalid expressions. Each program includes test cases to check whether input strings are accepted or rejected based on the PDA transitions.
+Both PDA implementations were tested using 11 test cases each, consisting of valid and invalid expressions.
 
-The final testing results will be updated after all test cases have been verified.
+| PDA | Total Test Cases | Passed | Failed |
+|---|---:|---:|---:|
+| Postfix | 11 | 11 | 0 |
+| Prefix | 11 | 11 | 0 |
+| **Total** | **22** | **22** | **0** |
+
+All test cases produced the expected results. Valid expressions were accepted, while invalid expressions were rejected.
+
+Testing screenshots and results are available in the `testing` folder.
 
 ## 8. Programming Language and Platform
 
@@ -61,14 +79,13 @@ The final testing results will be updated after all test cases have been verifie
 
 ## 9. How to Run
 
-1. Open the Postfix or Prefix notebook from the repository.
+1. Open the Postfix or Prefix notebook from this repository.
 2. Open the notebook using Google Colab.
-3. Run the code cells in order.
-4. Enter an expression to test the PDA.
-5. Check the result to see whether the expression is accepted or rejected.
+3. Run the code cells.
+4. Enter an expression to check whether it is accepted or rejected by the PDA.
 
 ## 10. AI Usage
 
-AI tools were used as supporting tools during the development process, including understanding PDA transitions, developing the Python implementation, and explaining parts of the code.
+AI tools were used as supporting tools during the development process, including assistance with understanding PDA transitions, Python implementation, debugging, and code explanations.
 
-The prompts used during development are included in the AI Prompt Appendix.
+The final implementation and testing results were reviewed by the group.
